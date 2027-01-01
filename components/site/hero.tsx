@@ -1,3 +1,5 @@
+import { PandaWindow } from "./panda-window";
+
 import styles from "@/styles/hero.module.css";
 
 export function Hero() {
@@ -32,6 +34,8 @@ export function Hero() {
           </a>
         </div>
       </div>
+
+      <PandaWindow />
     </div>
   );
 }

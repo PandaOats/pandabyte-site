@@ -1,7 +1,6 @@
 import { ProjectCarousel } from "@/components/projects/project-carousel";
 import { ContactLinks } from "@/components/site/contact-links";
 import { Hero } from "@/components/site/hero";
-import { PandaWindow } from "@/components/site/panda-window";
 import { SectionHeading } from "@/components/site/section-heading";
 import { TopNav } from "@/components/site/top-nav";
 import { RESUME_PATH, SECTION_IDS } from "@/lib/site-content";
@@ -120,20 +119,6 @@ export default function HomePage() {
               description="Mobile apps, machine learning from scratch, computer vision, and robotics."
             />
             <ProjectCarousel />
-          </div>
-        </section>
-
-        <section className={`${styles.section} ${styles.pandaSection}`} aria-labelledby="panda-heading">
-          <div className="container">
-            <SectionHeading
-              id="panda-heading"
-              eyebrow="One more thing"
-              title="Meet the panda."
-              description="The mascot behind the pandabyte name. Drag it around if you like."
-              align="center"
-              eyebrowVariant="dash"
-            />
-            <PandaWindow />
           </div>
         </section>
 
