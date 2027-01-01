@@ -75,7 +75,7 @@ export function ContactLinks() {
       </div>
 
       <p className={styles.availability}>
-        Currently open to: AI research (JEPA and beyond) · quant competitions &amp; hackathons · building projects with people · side quests
+        Always up for AI research (especially JEPA), quant competitions, hackathons, and side projects.
       </p>
     </div>
   );

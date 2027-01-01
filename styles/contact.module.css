@@ -69,6 +69,7 @@
 }
 
 .availability {
+  text-wrap: balance;
   font-family: var(--font-mono);
   font-size: var(--meta-size);
   color: var(--ink-3);

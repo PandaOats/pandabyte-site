@@ -133,7 +133,7 @@ export default function HomePage() {
                 id="contact-heading"
                 eyebrow="Contact"
                 title="Have something in mind?"
-                description="Reach out about research, competitions, or building something together."
+                description="Have a research idea, a competition, or something fun to build? I’d love to hear about it."
                 align="center"
                 eyebrowVariant="dash"
               />
