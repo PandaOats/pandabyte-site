@@ -39,7 +39,7 @@
 .walking { animation: waddle 440ms ease-in-out infinite; }
 .munching { animation: munch 400ms ease-in-out 4; }
 .napping { transform: translate(28%, -15%) rotate(-88deg) scale(.8); transition: none; animation: breathe 2.6s ease-in-out infinite; }
-.napping .panda, .waking .panda { clip-path: inset(0 0 3.5% 0); }
+.napping .panda, .waking .panda { clip-path: inset(0 0 5.5% 0); }
 .waking { animation: standUp 1100ms cubic-bezier(.3, .8, .4, 1) both; }
 
 @keyframes waddle {
