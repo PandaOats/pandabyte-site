@@ -38,7 +38,8 @@
 .facingLeft { scale: -1 1; }
 .walking { animation: waddle 440ms ease-in-out infinite; }
 .munching { animation: munch 400ms ease-in-out 4; }
-.napping { transform: translate(30%, 4%) rotate(-86deg) scale(.72); transition: none; animation: breathe 2.6s ease-in-out infinite; }
+.napping { transform: translate(28%, -27%) rotate(-88deg) scale(.8); transition: none; animation: breathe 2.6s ease-in-out infinite; }
+.napping .panda, .waking .panda { clip-path: inset(0 0 5% 0); }
 .waking { animation: standUp 1100ms cubic-bezier(.3, .8, .4, 1) both; }
 
 @keyframes waddle {
@@ -52,18 +53,18 @@
   50% { transform: translateY(-5px) scale(1.02, .98); }
 }
 @keyframes breathe {
-  0%, 100% { transform: translate(30%, 4%) rotate(-86deg) scale(.72); }
-  50% { transform: translate(30%, 4%) rotate(-86deg) scale(.735, .75); }
+  0%, 100% { transform: translate(28%, -27%) rotate(-88deg) scale(.8); }
+  50% { transform: translate(28%, -27%) rotate(-88deg) scale(.815, .83); }
 }
 @keyframes standUp {
-  0% { transform: translate(30%, 4%) rotate(-86deg) scale(.72); }
-  35% { transform: translate(12%, -2%) rotate(-40deg) scale(.86); }
+  0% { transform: translate(28%, -27%) rotate(-88deg) scale(.8); }
+  35% { transform: translate(14%, -14%) rotate(-42deg) scale(.88); }
   65% { transform: translate(0, -4%) rotate(6deg) scale(.96, 1.06); }
   82% { transform: translate(0, 0) rotate(-3deg) scale(1.04, .96); }
   100% { transform: none; }
 }
 
-.zzz { position: absolute; left: 24%; top: 34%; display: flex; gap: 2px; font: 600 15px var(--font-mono); color: var(--ink-3); pointer-events: none; }
+.zzz { position: absolute; left: 20%; top: 44%; display: flex; gap: 2px; font: 600 15px var(--font-mono); color: var(--ink-3); pointer-events: none; }
 .zzz i { font-style: normal; opacity: 0; animation: float 2.4s ease-out infinite; }
 .zzz i:nth-child(2) { font-size: 18px; animation-delay: .6s; }
 .zzz i:nth-child(3) { font-size: 22px; animation-delay: 1.2s; }
@@ -73,7 +74,7 @@
   100% { opacity: 0; transform: translate(10px, -26px); }
 }
 
-.snack { position: absolute; left: 50%; top: 52%; color: var(--accent); pointer-events: none; animation: snack 1.6s ease-in both; }
+.snack { position: absolute; left: 50%; top: 38%; color: var(--accent); pointer-events: none; animation: snack 1.6s ease-in both; }
 @keyframes snack {
   0% { opacity: 0; transform: translate(-50%, -90px) rotate(-30deg); }
   25% { opacity: 1; transform: translate(-50%, 0) rotate(10deg); }

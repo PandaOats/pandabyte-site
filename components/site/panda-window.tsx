@@ -209,7 +209,7 @@ export function PandaWindow() {
             startNap();
           }}>
             <Image src="/PandaDrawing.png" alt="" width={64} height={64} />
-            Bring panda back <span aria-hidden="true">↗</span>
+            Wake the panda <span aria-hidden="true">↗</span>
           </button>
         ) : (
           <div ref={windowRef} className={`${styles.window} ${minimized ? styles.small : ""} ${dragging ? styles.dragging : ""}`}
