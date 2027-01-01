@@ -8,7 +8,7 @@ import styles from "@/styles/projects.module.css";
 const categories = [
   { id: "all", label: "All projects" },
   { id: "phone", label: "Mobile" },
-  { id: "desktop", label: "Web & software" },
+  { id: "desktop", label: "Software & ML" },
   { id: "other", label: "Robotics" },
 ] as const;
 

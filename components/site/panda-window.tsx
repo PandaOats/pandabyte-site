@@ -124,14 +124,19 @@ export function PandaWindow() {
                     setPosition({ x: 0, y: 0 });
                   }
                 }}>
-                panda.exe <span aria-hidden="true">⠿</span>
+                panda.exe
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
+                  <circle cx="4" cy="3" r="1" /><circle cx="8" cy="3" r="1" />
+                  <circle cx="4" cy="6" r="1" /><circle cx="8" cy="6" r="1" />
+                  <circle cx="4" cy="9" r="1" /><circle cx="8" cy="9" r="1" />
+                </svg>
               </button>
             </div>
             {!minimized && <>
               <div className={styles.body}>
                 <span className={styles.path}>~/a-small-corner-of-the-internet</span>
-                <Image src="/PandaDrawing.png" alt="PandaByte, Huntington's hand-drawn panda mascot" fill priority
-                  draggable={false} sizes="(min-width: 900px) 380px, (min-width: 480px) 400px, 85vw" className={styles.panda} />
+                <Image src="/PandaDrawing.png" alt="PandaByte, Huntington's hand-drawn panda mascot" fill
+                  draggable={false} sizes="(min-width: 480px) 340px, 85vw" className={styles.panda} />
               </div>
               <div className={styles.foot}><span><i /> happy to be here</span><span>est. pandabyte</span></div>
             </>}

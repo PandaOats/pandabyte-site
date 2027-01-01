@@ -1,5 +1,3 @@
-import { PandaWindow } from "./panda-window";
-
 import styles from "@/styles/hero.module.css";
 
 export function Hero() {
@@ -11,7 +9,7 @@ export function Hero() {
           Software engineer & curious builder
         </span>
         <h1 id="home-heading" className={styles.title}>
-          <span className={styles.intro}>Hi, I&apos;m</span>
+          <span className={styles.intro}>Hi, I&apos;m </span>
           Huntington<span className={styles.accent}> Co.</span>
         </h1>
         <p className={styles.description}>
@@ -19,9 +17,9 @@ export function Hero() {
           I build mobile and web products that make everyday things a little easier.
         </p>
         <div className={styles.heroMeta}>
-          <span>Regents Scholar @ UCLA</span>
+          <span>Incoming SWE @ Amazon</span>
           <span className={styles.metaDot} />
-          <span>Previously @ AWS</span>
+          <span>UCLA CS · Regents Scholar</span>
           <span className={styles.metaDot} />
           <span>Los Angeles, CA</span>
         </div>
@@ -32,11 +30,8 @@ export function Hero() {
           <a href="#contact" className={styles.secondaryAction}>
             Get in touch
           </a>
-
         </div>
       </div>
-
-      <PandaWindow />
     </div>
   );
 }

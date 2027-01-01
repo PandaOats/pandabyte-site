@@ -1,6 +1,7 @@
 import { ProjectCarousel } from "@/components/projects/project-carousel";
 import { ContactLinks } from "@/components/site/contact-links";
 import { Hero } from "@/components/site/hero";
+import { PandaWindow } from "@/components/site/panda-window";
 import { SectionHeading } from "@/components/site/section-heading";
 import { TopNav } from "@/components/site/top-nav";
 import { RESUME_PATH, SECTION_IDS } from "@/lib/site-content";
@@ -34,7 +35,7 @@ export default function HomePage() {
                 <p className={styles.eyebrow}>A bit about me</p>
                 <h2 id="about-heading" className={styles.aboutHeadline}>Built with care.<br />Made to be used.</h2>
                 <p className={styles.aboutCopy}>
-                  I&apos;m Huntington, a computer science student and Regents Scholar at UCLA.
+                  I&apos;m Huntington, a software engineer and UCLA computer science graduate (Regents Scholar).
                   I like working across the whole product: the interface people see,
                   the data underneath, and all the details in between.
                 </p>
@@ -66,8 +67,8 @@ export default function HomePage() {
                   <span className={styles.aboutPrincipleNum}>03</span>
                   <div>
                     <h3 className={styles.aboutPrincipleTitle}>University of California, Los Angeles</h3>
-                    <p className={styles.role}>B.S. Computer Science · Expected Dec 2026</p>
-                    <p className={styles.aboutPrincipleDesc}>Regents Scholar (top 1.5%). Studying systems, networks, and computer security.</p>
+                    <p className={styles.role}>B.S. Computer Science · Dec 2026</p>
+                    <p className={styles.aboutPrincipleDesc}>Regents Scholar (top 1.5%). Focused on systems, networks, and computer security.</p>
                   </div>
                 </div>
               </div>
@@ -77,7 +78,11 @@ export default function HomePage() {
 
         <section id={SECTION_IDS.experience} className={styles.section} aria-labelledby="experience-heading">
           <div className="container">
-            <SectionHeading id="experience-heading" eyebrow="Recently at AWS" title="Building behind the scenes." />
+            <SectionHeading id="experience-heading" eyebrow="Experience" title="Building behind the scenes." />
+            <p className={styles.incoming}>
+              <span className={styles.incomingLabel}>Next</span>
+              Joining Amazon as a Software Engineer in January 2027.
+            </p>
             <article className={styles.awsPanel}>
               <div className={styles.awsHeading}>
                 <div>
@@ -112,9 +117,23 @@ export default function HomePage() {
               id="projects-heading"
               eyebrow="Featured Work"
               title="Things I’ve been building."
-              description="Mobile apps, web experiments, and a little robotics."
+              description="Mobile apps, machine learning from scratch, computer vision, and robotics."
             />
             <ProjectCarousel />
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.pandaSection}`} aria-labelledby="panda-heading">
+          <div className="container">
+            <SectionHeading
+              id="panda-heading"
+              eyebrow="One more thing"
+              title="Meet the panda."
+              description="The mascot behind the pandabyte name. Drag it around if you like."
+              align="center"
+              eyebrowVariant="dash"
+            />
+            <PandaWindow />
           </div>
         </section>
 
@@ -141,7 +160,7 @@ export default function HomePage() {
       <footer className={styles.footer}>
         <div className="container">
           <p className={styles.footerText}>
-            {currentYear} Huntington Co. Built with Next.js.
+            © {currentYear} Huntington Co. Built with Next.js.
           </p>
         </div>
       </footer>

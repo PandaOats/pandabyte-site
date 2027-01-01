@@ -44,11 +44,21 @@ export const metadata: Metadata = {
     url: SITE_META.url,
     siteName: SITE_META.siteName,
     type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: SITE_META.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Huntington Co, software engineer. pandabyte.dev",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SITE_META.title,
     description: SITE_META.shortDescription,
+    images: [SITE_META.ogImage],
   },
 };
 

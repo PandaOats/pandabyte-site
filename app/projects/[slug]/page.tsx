@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { ComingSoonPage } from "@/components/projects/coming-soon-page";
 import { ProjectChip } from "@/components/projects/project-chip";
-import { PROJECTS, SITE_META } from "@/lib/site-content";
+import { PROJECT_STATUS_LABELS, PROJECTS, SITE_META } from "@/lib/site-content";
 import styles from "@/styles/project-page.module.css";
 
 type ProjectPageProps = {
@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <article className={styles.panel}>
           <p className={styles.eyebrow}>Featured Project</p>
           <h1 className={styles.title}>{project.title}</h1>
-          <span className={`${styles.statusBadge} ${styles.live}`}>Live</span>
+          <span className={`${styles.statusBadge} ${styles.live}`}>{PROJECT_STATUS_LABELS[project.status]}</span>
           <p className={styles.summary}>{project.summary}</p>
 
           <div className={styles.contentBlock}>

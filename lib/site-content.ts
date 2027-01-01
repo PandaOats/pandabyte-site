@@ -1,4 +1,10 @@
-export type ProjectStatus = "live" | "coming-soon";
+export type ProjectStatus = "live" | "open-source" | "coming-soon";
+
+export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
+  live: "Live",
+  "open-source": "Open source",
+  "coming-soon": "Coming Soon",
+};
 export type ProjectCategory = "phone" | "desktop" | "other" | "both";
 
 export interface ProjectLinkSet {
@@ -59,11 +65,12 @@ export const SECTION_IDS = {
 export const SITE_META = {
   title: "Pandabyte | Huntington Co – Software Engineer & Full-Stack Developer",
   description:
-    "Pandabyte is the portfolio of Huntington Co, a Regents Scholar at UCLA. Featuring Nibble (a student dining app), robotics projects, and full-stack case studies built with React Native, Next.js, and Postgres.",
+    "Pandabyte is the portfolio of Huntington Co, a software engineer and UCLA computer science graduate joining Amazon. Featuring Nibble (a student dining app), a transformer language model built from scratch, computer vision, and robotics projects.",
   shortDescription:
-    "Pandabyte – portfolio of Huntington Co, UCLA software engineer. React Native, Next.js, and Postgres projects.",
+    "Portfolio of Huntington Co, software engineer (UCLA CS, joining Amazon). Mobile apps, machine learning from scratch, and computer vision.",
   siteName: "Pandabyte",
   url: "https://www.pandabyte.dev",
+  ogImage: "/og.png",
   keywords: [
     "Pandabyte",
     "Huntington Co",
@@ -126,29 +133,59 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    slug: "asset-scanner",
-    title: "Asset Scanner",
+    slug: "transformer-language-model",
+    title: "Transformer Language Model",
     summary:
-      "Computer vision safety classification pipeline for moderation workflows and model evaluation.",
-    status: "coming-soon",
+      "Decoder-only transformer built from scratch in PyTorch, with every layer written by hand from raw tensors.",
+    status: "open-source",
     category: "desktop",
-    tech: ["Python", "OpenCV", "Node.js", "Next.js", "MongoDB"],
+    tech: ["Python", "PyTorch", "pytest"],
     links: {
-      route: "/projects/asset-scanner",
-      repoUrl: "https://github.com/PandaOats/Asset_scanner",
+      route: "/projects/transformer-language-model",
+      repoUrl: "https://github.com/PandaOats/transformer-language-model",
+    },
+    caseStudy: {
+      overview:
+        "A Llama-style, decoder-only language model implemented from first principles, using only raw tensors and torch.nn.Parameter instead of built-in layers like nn.Linear, nn.MultiheadAttention, or F.softmax.",
+      problem:
+        "High-level framework layers hide how a transformer actually works, which makes it hard to reason about shapes, numerical stability, and causality.",
+      solution:
+        "Each component is written by hand and tested on its own, then composed into the full model: embedding, a stack of transformer blocks, a final norm, and the language-model head. It uses my byte-level BPE tokenizer.",
+      architecture:
+        "Pre-norm RMSNorm, causal multi-head self-attention with rotary position embeddings (RoPE), a SwiGLU feed-forward network, and cross-entropy loss computed with the log-sum-exp trick.",
+      highlights: [
+        "Linear and embedding layers with truncated-normal initialization.",
+        "RoPE with cached sin and cos tables, and a numerically stable softmax.",
+        "14 pytest tests check shapes, values, and that later tokens never change earlier outputs.",
+      ],
     },
   },
   {
-    slug: "ai-quiz-generator",
-    title: "AI Quiz Generator",
+    slug: "motion-detection",
+    title: "Motion Detection",
     summary:
-      "Adaptive quiz generation for educators with review loops, export support, and analytics hooks.",
-    status: "coming-soon",
+      "Real-time webcam pipeline that detects people with YOLOv8, tracks them across frames, and flags who is moving.",
+    status: "open-source",
     category: "desktop",
-    tech: ["Next.js", "TypeScript", "OpenAI API", "Prisma"],
+    tech: ["Python", "OpenCV", "YOLOv8", "pytest"],
     links: {
-      route: "/projects/ai-quiz-generator",
-      repoUrl: "https://github.com/PandaOats/AI_Online_Kahoot",
+      route: "/projects/motion-detection",
+      repoUrl: "https://github.com/PandaOats/motion_detection",
+    },
+    caseStudy: {
+      overview:
+        "A real-time computer vision pipeline that answers one question for each person in frame: are they moving right now, did they move a moment ago, or are they still?",
+      problem:
+        "Raw motion masks flicker and can't say who moved, while a person detector alone can't say whether anyone is moving.",
+      solution:
+        "The pipeline combines background-subtraction motion regions with person detection and tracking, so motion is attributed to a stable, tracked person.",
+      architecture:
+        "Each frame passes through four stages: an OpenCV MOG2 motion mask, YOLOv8 person detection, a SORT-style tracker that matches boxes with IoU and the Hungarian algorithm, and a per-track state machine.",
+      highlights: [
+        "Tracks are ACTIVE within 0.5 s of motion, RECENT within 3 s, and hidden after that.",
+        "Runs detection every few frames on CPU and every frame on CUDA to keep the frame rate up.",
+        "Tests cover motion overlap, the state machine, and a full pipeline smoke run.",
+      ],
     },
   },
   {

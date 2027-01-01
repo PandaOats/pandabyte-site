@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import type { ProjectItem } from "@/lib/site-content";
+import { PROJECT_STATUS_LABELS, type ProjectItem } from "@/lib/site-content";
 import styles from "@/styles/overlay.module.css";
 import { ProjectChip } from "./project-chip";
 
@@ -27,15 +27,15 @@ export function ProjectList({ projects, onProjectSelect, portfolio = false }: Pr
     <div className={`${styles.projectList} ${portfolio ? styles.portfolioGrid : ""}`}>
       {projects.map((project, index) => (
         <article key={project.slug} className={styles.projectItem}>
-          {portfolio && <p className={styles.projectIndex}><span>{String(index + 1).padStart(2, "0")}</span>{project.category === "phone" ? "Mobile app" : project.category === "other" ? "Robotics" : "Web & software"}</p>}
+          {portfolio && <p className={styles.projectIndex}><span>{String(index + 1).padStart(2, "0")}</span>{project.category === "phone" ? "Mobile app" : project.category === "other" ? "Robotics" : "Software & ML"}</p>}
           <header className={styles.projectHeader}>
             <h3 className={styles.projectTitle}>{project.title}</h3>
             <span
               className={`${styles.statusBadge} ${
-                project.status === "live" ? styles.live : styles.comingSoon
+                project.status === "coming-soon" ? styles.comingSoon : styles.live
               }`}
             >
-              {project.status === "live" ? "Live" : "Coming Soon"}
+              {PROJECT_STATUS_LABELS[project.status]}
             </span>
           </header>
 
