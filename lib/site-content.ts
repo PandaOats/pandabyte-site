@@ -135,7 +135,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["Python", "OpenCV", "Node.js", "Next.js", "MongoDB"],
     links: {
       route: "/projects/asset-scanner",
-      repoUrl: "https://github.com/HuntingtonPanda/Asset_scanner",
+      repoUrl: "https://github.com/PandaOats/Asset_scanner",
     },
   },
   {
@@ -148,7 +148,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["Next.js", "TypeScript", "OpenAI API", "Prisma"],
     links: {
       route: "/projects/ai-quiz-generator",
-      repoUrl: "https://github.com/HuntingtonPanda/AI_Online_Kahoot",
+      repoUrl: "https://github.com/PandaOats/AI_Online_Kahoot",
     },
   },
   {
