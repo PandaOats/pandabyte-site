@@ -56,7 +56,10 @@ export default function NibbleDeleteAccountPage() {
               After 14 days your account is permanently removed with the records tied to it, including your favorites, friends and groups you own. Copies of messages attached to reports or automatic flags are kept until those are removed. Server backups expire on their own schedule.
             </p>
             <p className={styles.bodyCopy}>
-              Uploaded profile pictures and report screenshots are not yet removed from file storage. Email us and we will remove them.
+              A cleanup job runs once a day and removes the profile pictures of removed accounts, report screenshots that no remaining report uses, and dish photos recorded as uploaded by a removed account, including any it uploaded as an admin. Photo credits showing your username are removed with your account. Profile pictures you have replaced stay in file storage until your account is removed.
+            </p>
+            <p className={styles.bodyCopy}>
+              Some things are not removed automatically: a dish photo with no recorded uploader, a photo credit showing a username changed before January 2027, and a file that another account's profile, group or photo submission still uses. Email support@pandabyte.dev to ask us to remove them.
             </p>
             <p className={styles.bodyCopy}>
               Banned accounts have their username released after 14 days and are permanently deleted after 30 days.
