@@ -75,7 +75,7 @@ export function ContactLinks() {
       </div>
 
       <p className={styles.availability}>
-        Currently open to: SWE internships · full-time new-grad · side-quests with friends
+        Currently open to: AI research (JEPA and beyond) · quant competitions &amp; hackathons · building projects with people · side quests
       </p>
     </div>
   );
