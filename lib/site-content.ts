@@ -134,7 +134,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "transformer-language-model",
-    title: "Transformer Language Model",
+    title: "Transformer LM",
     summary:
       "Decoder-only transformer built from scratch in PyTorch, with every layer written by hand from raw tensors.",
     status: "open-source",
@@ -152,7 +152,7 @@ export const PROJECTS: ProjectItem[] = [
       solution:
         "Each component is written by hand and tested on its own, then composed into the full model: embedding, a stack of transformer blocks, a final norm, and the language-model head. It uses my byte-level BPE tokenizer.",
       architecture:
-        "Pre-norm RMSNorm, causal multi-head self-attention with rotary position embeddings (RoPE), a SwiGLU feed-forward network, and cross-entropy loss computed with the log-sum-exp trick.",
+        "Pre-norm RMSNorm, causal multi-head self-attention with rotary position embeddings (RoPE), a SwiGLU feed-forward network, and cross-entropy loss computed with the log-sum-exp trick. The design follows the Llama-style architecture in Stanford's public CS336 course materials.",
       highlights: [
         "Linear and embedding layers with truncated-normal initialization.",
         "RoPE with cached sin and cos tables, and a numerically stable softmax.",
